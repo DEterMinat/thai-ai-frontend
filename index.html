@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thai AI Document Intelligence | API Playground</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <nav class="navbar">
+        <div class="logo">Thai<span>AI</span></div>
+        <div class="nav-links">
+            <a href="#playground" class="active">Playground</a>
+            <a href="#docs">Docs</a>
+            <a href="#pricing">Pricing</a>
+            <button class="btn btn-primary">Login</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h1>The Developer-First <br><span>Thai AI</span> Infrastructure</h1>
+            <p>สกัดข้อมูลจากเอกสารไทย (ID Card, Slip, Receipt) เป็น Structured JSON ในไม่กี่วินาที</p>
+        </header>
+
+        <section id="playground" class="playground-section">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <h2>API Interactive Playground</h2>
+                    <span class="badge">Endpoint: /v1/ocr/extract</span>
+                </div>
+                
+                <div class="playground-grid">
+                    <div class="upload-area" id="drop-zone">
+                        <div class="upload-icon">📤</div>
+                        <h3>Upload Thai Document</h3>
+                        <p>Drag & drop or click to select image (PNG, JPG, PDF)</p>
+                        <input type="file" id="file-input" hidden>
+                        <button class="btn btn-secondary" onclick="document.getElementById('file-input').click()">Choose File</button>
+                    </div>
+
+                    <div class="result-area">
+                        <div class="result-header">
+                            <h3>JSON Result</h3>
+                            <button class="btn btn-small" id="copy-btn">Copy Code</button>
+                        </div>
+                        <pre id="json-output">
+{
+  "status": "waiting",
+  "message": "Upload a document to see the magic..."
+}
+                        </pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
